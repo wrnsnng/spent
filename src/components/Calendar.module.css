@@ -1,0 +1,214 @@
+.calendar {
+  flex: 1;
+}
+
+.weekdayRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  margin-bottom: var(--space-2);
+}
+
+.weekday {
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-tertiary);
+  padding: var(--space-2) 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.day {
+  background: var(--color-bg-raised);
+  min-height: 110px;
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.day:hover {
+  background: var(--color-bg-sunken);
+}
+
+.day:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* Health states — subtle left border accent */
+.positive {
+  border-left: 3px solid var(--color-positive-subtle);
+}
+
+.warning {
+  border-left: 3px solid var(--color-warning-subtle);
+}
+
+.negative {
+  border-left: 3px solid var(--color-negative-subtle);
+}
+
+.outside {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.outside:hover {
+  background: var(--color-bg-raised);
+}
+
+.today {
+  background: var(--color-bg-sunken);
+}
+
+.dayHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.dayNumber {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  line-height: 1;
+}
+
+.todayNumber {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: var(--text-xs);
+}
+
+.dayBalance {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+
+.dayTransactions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.txPill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  text-align: left;
+  transition: background var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.txPill:hover {
+  background: var(--color-bg-hover);
+}
+
+.txIncome {
+  color: var(--color-positive);
+}
+
+.txExpense {
+  color: var(--color-text-secondary);
+}
+
+.txDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.txLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.txAmount {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  flex-shrink: 0;
+  font-size: 0.625rem;
+}
+
+.txRecurring {
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.txMore {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  padding: 0 var(--space-2);
+  font-weight: 500;
+}
+
+.netChange {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+.netPositive {
+  color: var(--color-positive);
+}
+
+.netNegative {
+  color: var(--color-negative);
+}
+
+@media (max-width: 768px) {
+  .day {
+    min-height: 72px;
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .dayBalance {
+    display: none;
+  }
+
+  .txLabel {
+    display: none;
+  }
+
+  .txAmount {
+    font-size: var(--text-xs);
+  }
+}
